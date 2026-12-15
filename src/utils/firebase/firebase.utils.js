@@ -1,4 +1,5 @@
 import { initializeApp } from 'firebase/app';
+// import SHOP_DATA from './shop-data';
 import {
   getAuth,
   signInWithRedirect,
@@ -18,6 +19,8 @@ import {
   writeBatch,
   query,
   getDocs,
+  arrayUnion,
+  updateDoc,
 } from 'firebase/firestore';
 
 const firebaseConfig = {
@@ -62,6 +65,41 @@ export const addCollectionAndDocuments = async (
   await batch.commit();
   console.log('done');
 };
+
+export const addProductToCategory = async (categoryId, product) => {
+  const categoryRef = doc(db, 'collections', categoryId);
+
+  await updateDoc(categoryRef, {
+    items: arrayUnion(product),
+  });
+};
+
+yield call(addProductToCategory, 'hats', {
+          id: 36,
+          name: 'Adidas Wool Beanie',
+          imageUrl: 'https://res.cloudinary.com/ddm8ggiyi/image/upload/v1750800541/Jays%20E-Commerce%20Data%20lite/Hats/wool-hat_lq3lz2.webp',
+          price: 22,
+        },
+        {
+          id: 37,
+          name: 'Brown Dressing Hat ',
+          imageUrl: 'https://res.cloudinary.com/ddm8ggiyi/image/upload/v1750800537/Jays%20E-Commerce%20Data%20lite/Hats/brown-hat_msprmj.webp',
+          price: 24,
+        },
+        {
+          id: 38,
+          name: 'Beanies',
+          imageUrl: 'https://res.cloudinary.com/ddm8ggiyi/image/upload/v1750800536/Jays%20E-Commerce%20Data%20lite/Hats/beanies_hekohd.webp',
+          price: 30,
+        },
+        {
+          id: 39,
+          name: 'Champion Hat',
+          imageUrl: 'https://res.cloudinary.com/ddm8ggiyi/image/upload/v1750800538/Jays%20E-Commerce%20Data%20lite/Hats/cap-hat_xrky8b.webp',
+          price: 35,
+      },);
+
+
 
 export const getCategoriesAndDocuments = async () => {
   const collectionRef = collection(db, 'collections');
